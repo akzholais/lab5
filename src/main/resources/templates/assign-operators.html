@@ -1,86 +1,86 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Process Request</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container">
-    <a class="navbar-brand fw-semibold" th:href="@{/}">Lab 5</a>
-  </div>
-</nav>
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org" lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Process Request</title>-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1">-->
+<!--  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--</head>-->
+<!--<body class="bg-light">-->
+<!--<nav class="navbar navbar-expand-lg navbar-dark bg-dark">-->
+<!--  <div class="container">-->
+<!--    <a class="navbar-brand fw-semibold" th:href="@{/}">Lab 5</a>-->
+<!--  </div>-->
+<!--</nav>-->
 
-<div class="container py-4">
-  <a th:href="@{/}" class="btn btn-link px-0 mb-3">&larr; Back to list</a>
+<!--<div class="container py-4">-->
+<!--  <a th:href="@{/}" class="btn btn-link px-0 mb-3">&larr; Back to list</a>-->
 
-  <div class="card shadow-sm">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
-      <h5 class="mb-0">Request #<span th:text="${req.id}"></span></h5>
-      <span class="badge"
-            th:classappend="${req.handled} ? 'text-bg-success' : 'text-bg-warning'"
-            th:text="${req.handled} ? 'processed' : 'new'"></span>
-    </div>
-    <div class="card-body">
-      <dl class="row">
-        <dt class="col-sm-3">User</dt>
-        <dd class="col-sm-9" th:text="${req.userName}"></dd>
+<!--  <div class="card shadow-sm">-->
+<!--    <div class="card-header bg-white d-flex justify-content-between align-items-center">-->
+<!--      <h5 class="mb-0">Request #<span th:text="${req.id}"></span></h5>-->
+<!--      <span class="badge"-->
+<!--            th:classappend="${req.handled} ? 'text-bg-success' : 'text-bg-warning'"-->
+<!--            th:text="${req.handled} ? 'processed' : 'new'"></span>-->
+<!--    </div>-->
+<!--    <div class="card-body">-->
+<!--      <dl class="row">-->
+<!--        <dt class="col-sm-3">User</dt>-->
+<!--        <dd class="col-sm-9" th:text="${req.userName}"></dd>-->
 
-        <dt class="col-sm-3">Course</dt>
-        <dd class="col-sm-9">
-          <span th:text="${req.course.name}"></span>
-          <span class="badge text-bg-secondary ms-2" th:text="${req.course.price}"></span>
-        </dd>
-      </dl>
+<!--        <dt class="col-sm-3">Course</dt>-->
+<!--        <dd class="col-sm-9">-->
+<!--          <span th:text="${req.course.name}"></span>-->
+<!--          <span class="badge text-bg-secondary ms-2" th:text="${req.course.price}"></span>-->
+<!--        </dd>-->
+<!--      </dl>-->
 
-      <form th:if="${!req.handled}" th:action="@{|/requests/${req.id}/assign|}" method="post" class="mb-4">
-        <h6 class="mb-3">Choose operators</h6>
-        <div class="row row-cols-1 row-cols-md-2 g-2">
-          <div class="col" th:each="op : ${operators}">
-            <div class="form-check border rounded p-2">
-              <input class="form-check-input" type="checkbox" name="operatorIds" th:value="${op.id}" id="op__${op.id}">
-              <label class="form-check-label" th:for="${'op__' + op.id}"
-                     th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></label>
-            </div>
-          </div>
-        </div>
-      <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Assign</button>
+<!--      <form th:if="${!req.handled}" th:action="@{|/requests/${req.id}/assign|}" method="post" class="mb-4">-->
+<!--        <h6 class="mb-3">Choose operators</h6>-->
+<!--        <div class="row row-cols-1 row-cols-md-2 g-2">-->
+<!--          <div class="col" th:each="op : ${operators}">-->
+<!--            <div class="form-check border rounded p-2">-->
+<!--              <input class="form-check-input" type="checkbox" name="operatorIds" th:value="${op.id}" id="op__${op.id}">-->
+<!--              <label class="form-check-label" th:for="${'op__' + op.id}"-->
+<!--                     th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></label>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      <div class="d-flex gap-2">-->
+<!--        <button type="submit" class="btn btn-primary">Assign</button>-->
 
-        <form th:action="@{|/requests/${req.id}/delete|}" method="post"
-              onsubmit="return confirm('Удалить эту заявку полностью? Это действие необратимо.');">
-          <button type="submit" class="btn btn-outline-danger">Delete</button>
-        </form>
-      </div>
+<!--        <form th:action="@{|/requests/${req.id}/delete|}" method="post"-->
+<!--              onsubmit="return confirm('Удалить эту заявку полностью? Это действие необратимо.');">-->
+<!--          <button type="submit" class="btn btn-outline-danger">Delete</button>-->
+<!--        </form>-->
+<!--      </div>-->
 
-    </form>
+<!--    </form>-->
 
-      <div th:if="${#lists.size(req.operators) > 0}">
-        <h6>Assigned operators</h6>
-        <ul class="list-group">
-          <li class="list-group-item d-flex justify-content-between align-items-center"
-              th:each="op : ${req.operators}">
-            <span>
-              <i class="bi bi-person-badge me-1"></i>
-              <span th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></span>
-            </span>
-            <form th:action="@{|/requests/${req.id}/operators/${op.id}/delete|}" method="post" class="m-0">
-              <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
-            </form>
-          </li>
-        </ul>
-      </div>
+<!--      <div th:if="${#lists.size(req.operators) > 0}">-->
+<!--        <h6>Assigned operators</h6>-->
+<!--        <ul class="list-group">-->
+<!--          <li class="list-group-item d-flex justify-content-between align-items-center"-->
+<!--              th:each="op : ${req.operators}">-->
+<!--            <span>-->
+<!--              <i class="bi bi-person-badge me-1"></i>-->
+<!--              <span th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></span>-->
+<!--            </span>-->
+<!--            <form th:action="@{|/requests/${req.id}/operators/${op.id}/delete|}" method="post" class="m-0">-->
+<!--              <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>-->
+<!--            </form>-->
+<!--          </li>-->
+<!--        </ul>-->
+<!--      </div>-->
 
-      <div th:if="${#lists.size(req.operators) == 0 && req.handled}" class="alert alert-info mt-3">
-        No operators assigned.
-      </div>
-    </div>
-  </div>
-</div>
+<!--      <div th:if="${#lists.size(req.operators) == 0 && req.handled}" class="alert alert-info mt-3">-->
+<!--        No operators assigned.-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">-->
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--</body>-->
+<!--</html>-->

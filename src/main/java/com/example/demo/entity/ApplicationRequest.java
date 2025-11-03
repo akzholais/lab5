@@ -8,7 +8,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "application_requests")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class ApplicationRequest {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,6 +28,5 @@ public class ApplicationRequest {
             joinColumns = @JoinColumn(name = "request_id"),
             inverseJoinColumns = @JoinColumn(name = "operator_id")
     )
-    @Builder.Default
     private Set<Operator> operators = new LinkedHashSet<>();
 }
